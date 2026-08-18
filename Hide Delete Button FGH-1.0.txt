@@ -1,0 +1,25 @@
+// ==UserScript==
+// @name         Hide Delete Button FGH
+// @namespace    https://github.com/tyllb
+// @version      1.0
+// @description  Hides the Delete Server button.
+// @author       TyllB
+// @match        https://panel.freegamehost.xyz/*
+// @icon         https://www.google.com/s2/favicons?sz=64&domain=freegamehost.xyz
+// @grant        none
+// ==/UserScript==
+
+(function() {
+    'use strict';
+
+    const selector = '.DeleteServerButton___StyledButton-sc-1ntnm8-0';
+
+    const observer = new MutationObserver(() => {
+        const boton = document.querySelector(selector);
+        if (boton) {
+            boton.style.display = 'none';
+        }
+    });
+
+    observer.observe(document.body, { childList: true, subtree: true });
+})();
